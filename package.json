@@ -1,7 +1,7 @@
 {
   "name": "proyecto-nestjs-nextjs",
   "version": "1.0.0",
-  "description": "",
+  "description": "CRUD Products",
   "main": "index.js",
   "scripts": {
     "back": "npm run start:dev --workspace=backend",
@@ -15,8 +15,13 @@
     "type": "git",
     "url": "git+https://github.com/carrizoignacio07/proyecto-nestjs-nextjs.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "nestjs",
+    "nextjs",
+    "shadcn",
+    "tailwindcss"
+  ],
+  "author": "JuaniDev",
   "license": "ISC",
   "type": "module",
   "bugs": {
