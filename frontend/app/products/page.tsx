@@ -11,7 +11,7 @@ export default async function ProductsPage() {
 
   return (
     <>
-      <section className="flex justify-center align-center gap-7">
+      <section className="px-7 flex justify-center align-center gap-7">
         <h1 className="text-4xl font-bold">CRUD Products</h1>
 
         <Link href="/products/new" className={buttonVariants()}>
@@ -19,16 +19,16 @@ export default async function ProductsPage() {
         </Link>
       </section>
 
-      <section className="grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
+      <section className="px-5 grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
         <Suspense
           fallback={
-            <div className="bg-slate-200 border-2 border-dashed rounded-xl w-full h-64"></div>
+            <div className="flex flex-col justify-center align-center">
+              <p className="text-center text-3xl font-bold">Loading...</p>
+            </div>
           }
         >
           {products.map((product: Product) => (
-            <Link key={product.id} href={`/products/${product.id}`}>
-              <ProductCard product={product} key={product.id} />
-            </Link>
+            <ProductCard product={product} key={product.id} />
           ))}
         </Suspense>
       </section>

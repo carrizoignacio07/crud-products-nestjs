@@ -1,6 +1,6 @@
-import { newProduct, Product } from "@/types";
+import { newProduct } from "@/types";
 
-export const BACKEND_URL = process.env.BACKEND_URL;
+export const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
 export async function getProducts() {
   const data = await fetch(`${BACKEND_URL}/products`, {
@@ -18,6 +18,8 @@ export async function getProduct(id: string) {
 }
 
 export async function createProduct(productData: newProduct) {
+  console.log("Sending to backend:", `${BACKEND_URL}/products`);
+  console.log("Data:", JSON.stringify(productData));
   const res = await fetch(`${BACKEND_URL}/products`, {
     method: "POST",
     headers: {
@@ -25,8 +27,10 @@ export async function createProduct(productData: newProduct) {
     },
     body: JSON.stringify(productData),
   });
+  console.log("Response status:", res.status);
   const data = await res.json();
-  console.log(data);
+  console.log("Response data:", data);
+  return data;
 }
 
 export async function deleteProduct(id: string) {

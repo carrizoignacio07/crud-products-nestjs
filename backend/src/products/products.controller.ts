@@ -17,6 +17,7 @@ export class ProductsController {
 
   @Post()
   create(@Body() createProductDto: CreateProductDto) {
+    console.log('Received data:', createProductDto);
     return this.productsService.create(createProductDto);
   }
 

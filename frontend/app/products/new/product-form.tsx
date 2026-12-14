@@ -18,24 +18,30 @@ export function ProductForm({ product }) {
   });
   const router = useRouter();
   const params = useParams<{ id: string }>();
-  console.log(params);
 
   const onSubmit = handleSubmit(async (data) => {
-    if (params?.id) {
-      const res = await updateProduct(params.id, {
-        ...data,
-        price: parseFloat(data.price),
-      });
-      console.log(res);
-    } else {
-      await createProduct({
-        ...data,
-        price: parseFloat(data.price),
-      });
-    }
+    console.log("Form raw data:", JSON.stringify(data, null, 2));
+    try {
+      if (params?.id) {
+        const res = await updateProduct(params.id, {
+          ...data,
+          price: parseFloat(data.price),
+        });
+        console.log("Update response:", res);
+      } else {
+        await createProduct({
+          ...data,
+          price: parseFloat(data.price),
+        });
+        console.log("Product created successfully");
+      }
 
-    router.push("/");
-    router.refresh();
+      router.push("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Error creating product:", error);
+      alert("Error creating product: " + error);
+    }
   });
 
   return (
@@ -52,7 +58,9 @@ export function ProductForm({ product }) {
       <Label>Image</Label>
       <Input {...register("image")} />
 
-      <Button>{params.id ? "Update Product" : "Create Product"}</Button>
+      <Button type="submit">
+        {params.id ? "Update Product" : "Create Product"}
+      </Button>
     </form>
   );
 }

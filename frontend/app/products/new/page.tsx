@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ProductForm } from "./product-form";
 import { getProduct } from "../product-api";
+import { Suspense } from "react";
 
 interface Props {
   params: {
@@ -9,20 +10,27 @@ interface Props {
 }
 
 async function ProductsNewPage({ params }: Props) {
+  "use cache";
   const { id } = await params;
   const product = await getProduct(id);
 
   return (
-    <section className="h-screen flex justify-center items-center">
-      <Card>
-        <CardHeader>
-          <CardTitle>{params.id ? "Edit Product" : "Create Product"}</CardTitle>
+    <>
+      <Card className="w-[50vw]">
+        <CardHeader className="text-center">
+          <CardTitle>{id ? "Edit Product" : "Create Product"}</CardTitle>
         </CardHeader>
         <CardContent>
-          <ProductForm product={product} />
+          <Suspense
+            fallback={
+              <div className="h-64 w-full bg-slate-200 animate-pulse rounded-md" />
+            }
+          >
+            <ProductForm product={product} />
+          </Suspense>
         </CardContent>
       </Card>
-    </section>
+    </>
   );
 }
 export default ProductsNewPage;

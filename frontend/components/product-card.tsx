@@ -34,7 +34,13 @@ export function ProductCard({ product }) {
           </span>
         </CardTitle>
       </CardHeader>
-      <Image src={product?.image && null} alt="" />
+      <Image
+        src={product.image || null}
+        alt=""
+        width="350"
+        height="350"
+        className="w-[1/3vw] h-[50vh] object-fill"
+      />
       <CardContent>
         <p>{product.description}</p>
       </CardContent>
