@@ -1,11 +1,19 @@
 "use client";
 
+// import * as z from "zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { createProduct, updateProduct } from "../product-api";
 import { useParams, useRouter } from "next/navigation";
+
+// const inputProduct = z.object({
+//   name: z.string(),
+//   description: z.string(),
+//   price: z.string(),
+//   image: z.string(),
+// });
 
 export function ProductForm({ product }) {
   const { register, handleSubmit } = useForm({
@@ -20,22 +28,20 @@ export function ProductForm({ product }) {
   const params = useParams<{ id: string }>();
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log("Form raw data:", JSON.stringify(data, null, 2));
     try {
       if (params?.id) {
         const res = await updateProduct(params.id, {
           ...data,
           price: parseFloat(data.price),
         });
-        console.log("Update response:", res);
+        return res;
       } else {
-        await createProduct({
+        const res = await createProduct({
           ...data,
           price: parseFloat(data.price),
         });
-        console.log("Product created successfully");
+        return res;
       }
-
       router.push("/");
       router.refresh();
     } catch (error) {
@@ -45,7 +51,10 @@ export function ProductForm({ product }) {
   });
 
   return (
-    <form onSubmit={onSubmit}>
+    <form
+      onSubmit={onSubmit}
+      className="flex flex-col justify-center align-center gap-5"
+    >
       <Label>Product Name</Label>
       <Input {...register("name")} />
 

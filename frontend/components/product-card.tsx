@@ -14,6 +14,7 @@ import { Product } from "@/types";
 
 type Props = {
   product: Product;
+  className?: string;
 };
 
 export function ProductCard({ product }: Props) {
@@ -43,6 +44,7 @@ export function ProductCard({ product }: Props) {
         alt=""
         width="350"
         height="350"
+        loading="eager"
         className="w-[1/3vw] h-[50vh] object-fill"
       />
       <CardContent>

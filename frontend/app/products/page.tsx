@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { getProducts } from "./product-api";
 import { ProductCard } from "@/components/product-card";
-import { buttonVariants } from "@/components/ui/button";
 import { Suspense } from "react";
 import { Product } from "@/types";
 
@@ -20,7 +18,11 @@ export default async function ProductsPage() {
           }
         >
           {products.map((product: Product) => (
-            <ProductCard product={product} key={product.id} />
+            <ProductCard
+              product={product}
+              key={product.id}
+              className="cursor-pointer"
+            />
           ))}
         </Suspense>
       </section>

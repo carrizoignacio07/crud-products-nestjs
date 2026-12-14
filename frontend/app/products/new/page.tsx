@@ -16,7 +16,7 @@ async function ProductsNewPage({ params }: Props) {
 
   return (
     <>
-      <Card className="w-[50vw]">
+      <Card className="w-[30vw]">
         <CardHeader className="text-center">
           <CardTitle>{id ? "Edit Product" : "Create Product"}</CardTitle>
         </CardHeader>
