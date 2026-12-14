@@ -11,14 +11,6 @@ export default async function ProductsPage() {
 
   return (
     <>
-      <section className="px-7 flex justify-center align-center gap-7">
-        <h1 className="text-4xl font-bold">CRUD Products</h1>
-
-        <Link href="/products/new" className={buttonVariants()}>
-          Create Product
-        </Link>
-      </section>
-
       <section className="px-5 grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
         <Suspense
           fallback={

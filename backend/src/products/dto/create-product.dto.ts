@@ -4,6 +4,7 @@ import {
   IsOptional,
   IsNumber,
   IsPositive,
+  Length,
 } from 'class-validator';
 
 export class CreateProductDto {
@@ -20,6 +21,7 @@ export class CreateProductDto {
   price!: number;
 
   @IsString()
-  @IsOptional()
-  image?: string;
+  @IsNotEmpty()
+  @Length(10)
+  image!: string;
 }

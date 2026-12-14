@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 
 export default function NavBar() {
@@ -6,7 +7,9 @@ export default function NavBar() {
       <Link href="/products">Products</Link>
       <Link href="/about">About</Link>
       <Link href="/contact">Contact</Link>
-      <Link href="/cart " />
+      <Link href="/products/new" className={buttonVariants()}>
+        Create Product
+      </Link>
     </nav>
   );
 }

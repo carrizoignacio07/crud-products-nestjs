@@ -10,9 +10,13 @@ import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { deleteProduct } from "@/app/products/product-api";
-// import { Product } from "@/types";
+import { Product } from "@/types";
 
-export function ProductCard({ product }) {
+type Props = {
+  product: Product;
+};
+
+export function ProductCard({ product }: Props) {
   const router = useRouter();
 
   async function handleRemoveProduct(id: string) {
@@ -35,7 +39,7 @@ export function ProductCard({ product }) {
         </CardTitle>
       </CardHeader>
       <Image
-        src={product.image || null}
+        src={product.image || ""}
         alt=""
         width="350"
         height="350"
@@ -47,7 +51,7 @@ export function ProductCard({ product }) {
       <CardFooter className="flex justify-between gap-3">
         <Button
           className="mt-5"
-          onClick={(e) => {
+          onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
             e.stopPropagation();
             router.push(`/products/${product.id}/edit`);
           }}
@@ -57,9 +61,9 @@ export function ProductCard({ product }) {
         <Button
           className="mt-5"
           variant="destructive"
-          onClick={(e) => {
+          onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
             e.stopPropagation();
-            handleRemoveProduct(product.id);
+            handleRemoveProduct(String(product.id));
           }}
         >
           Delete
