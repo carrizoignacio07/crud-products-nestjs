@@ -37,9 +37,14 @@ export class ProductsService {
   async findAll() {
     try {
       const data = await db.orm.public.Products.all();
+      console.log('Products:', data);
       return data;
     } catch (error) {
-      throw new InternalServerErrorException('Failed to fetch products');
+      console.error('Error fetching products:', error);
+
+      throw new InternalServerErrorException(
+        error instanceof Error ? error.message : String(error),
+      );
     }
   }
 
