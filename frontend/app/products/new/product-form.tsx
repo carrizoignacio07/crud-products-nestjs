@@ -1,68 +1,72 @@
 "use client";
 
-// import * as z from "zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { createProduct, updateProduct } from "../product-api";
 import { useParams, useRouter } from "next/navigation";
+import type { Product, newProduct } from "@/types/index";
 
-// const inputProduct = z.object({
-//   name: z.string(),
-//   description: z.string(),
-//   price: z.string(),
-//   image: z.string(),
-// });
+interface ProductFormProps {
+  product?: Product;
+}
 
-export function ProductForm({ product }) {
-  const { register, handleSubmit } = useForm({
+interface ProductFormValues {
+  name: string;
+  description?: string;
+  price: string;
+  image?: string;
+}
+
+export function ProductForm({ product }: ProductFormProps) {
+  const { register, handleSubmit } = useForm<ProductFormValues>({
     defaultValues: {
-      name: product?.name,
-      description: product?.description,
-      price: product?.price,
-      image: product?.image,
+      name: product?.name ?? "",
+      description: product?.description ?? "",
+      price: product?.price.toString() ?? "",
+      image: product?.image ?? "",
     },
   });
+
   const router = useRouter();
-  const params = useParams<{ id: string }>();
+  const params = useParams<{ id?: string }>();
 
   const onSubmit = handleSubmit(async (data) => {
     try {
+      const payload: newProduct = {
+        ...data,
+        price: Number(data.price),
+      };
+
       if (params?.id) {
-        const res = await updateProduct(params.id, {
-          ...data,
-          price: parseFloat(data.price),
-        });
-        return res;
+        await updateProduct(params.id, payload);
       } else {
-        const res = await createProduct({
-          ...data,
-          price: parseFloat(data.price),
-        });
-        return res;
+        await createProduct(payload);
       }
+
       router.push("/");
       router.refresh();
     } catch (error) {
-      console.error("Error creating product:", error);
-      alert("Error creating product: " + error);
+      console.error("Error saving product:", error);
+      alert("Error saving product: " + error);
     }
   });
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="flex flex-col justify-center align-center gap-5"
-    >
+    <form onSubmit={onSubmit} className="flex flex-col justify-center gap-5">
       <Label>Product Name</Label>
-      <Input {...register("name")} />
+      <Input {...register("name", { required: true })} />
 
       <Label>Description</Label>
       <Input {...register("description")} />
 
       <Label>Price</Label>
-      <Input {...register("price")} />
+      <Input
+        type="number"
+        step="0.01"
+        {...register("price", { required: true })}
+      />
 
       <Label>Image</Label>
       <Input {...register("image")} />
