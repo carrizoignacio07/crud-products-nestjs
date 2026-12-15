@@ -13,13 +13,15 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "/api/:match*",
-      "service": "backend"
+      "destination": {
+        "service": "backend"
+      }
     },
     {
       "source": "/(.*)",
-      "destination": "/:match*",
-      "service": "frontend"
+      "destination": {
+        "service": "frontend"
+      }
     }
   ]
 }
