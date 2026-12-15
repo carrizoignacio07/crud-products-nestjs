@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { getProduct } from "../../product-api";
 import { ProductForm } from "../../new/product-form";
 
@@ -5,9 +6,21 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-export default async function EditProductPage({ params }: Props) {
+async function EditProductContent({ params }: Props) {
   const { id } = await params;
   const product = await getProduct(id);
 
   return <ProductForm product={product} />;
+}
+
+export default function EditProductPage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <p className="text-center text-3xl font-bold">Loading product...</p>
+      }
+    >
+      <EditProductContent params={params} />
+    </Suspense>
+  );
 }
