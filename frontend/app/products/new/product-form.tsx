@@ -30,8 +30,7 @@ export function ProductForm({ product }: ProductFormProps) {
   });
 
   const router = useRouter();
-  const params = useParams<{ id?: string }>();
-
+  const isEditing = Boolean(product);
   const onSubmit = handleSubmit(async (data) => {
     try {
       const payload: newProduct = {
@@ -39,8 +38,8 @@ export function ProductForm({ product }: ProductFormProps) {
         price: Number(data.price),
       };
 
-      if (params?.id) {
-        await updateProduct(params.id, payload);
+      if (product) {
+        await updateProduct(String(product.id), payload);
       } else {
         await createProduct(payload);
       }
@@ -72,7 +71,7 @@ export function ProductForm({ product }: ProductFormProps) {
       <Input {...register("image")} />
 
       <Button type="submit">
-        {params.id ? "Update Product" : "Create Product"}
+        {isEditing ? "Update Product" : "Create Product"}
       </Button>
     </form>
   );
