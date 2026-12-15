@@ -1,12 +1,19 @@
 import { newProduct } from "@/types";
 
-export const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+const BACKEND_URL = process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : "http://localhost:3000";
 
 export async function getProducts() {
-  const data = await fetch(`${BACKEND_URL}/api/products`, {
+  const res = await fetch(`${BACKEND_URL}/api/products`, {
     cache: "no-store",
   });
-  return await data.json();
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch products");
+  }
+
+  return res.json();
 }
 
 export async function getProduct(id: string) {

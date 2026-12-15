@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { Product } from "@/types";
 
 export default async function ProductsPage() {
-  "use cache";
   const products = await getProducts();
 
   return (
