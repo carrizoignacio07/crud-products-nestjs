@@ -11,7 +11,8 @@ interface Props {
   }>;
 }
 
-async function ProductContent({ id }: { id: string }) {
+async function ProductContent({ params }: Props) {
+  const { id } = await params;
   const product = await getProduct(id);
 
   return (
@@ -45,14 +46,12 @@ async function ProductContent({ id }: { id: string }) {
   );
 }
 
-export default async function ProductDetailPage({ params }: Props) {
-  const { id } = await params;
-
+export default function ProductDetailPage({ params }: Props) {
   return (
     <Suspense
       fallback={<p className="text-center text-3xl font-bold">Loading...</p>}
     >
-      <ProductContent id={id} />
+      <ProductContent params={params} />
     </Suspense>
   );
 }
