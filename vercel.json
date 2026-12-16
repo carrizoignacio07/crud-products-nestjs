@@ -4,7 +4,6 @@
     "backend": {
       "root": "backend",
       "framework": "nestjs",
-      "entrypoint": "src/main.ts",
       "installCommand": "cd .. && npm install",
       "buildCommand": "npm run build"
     },
