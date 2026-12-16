@@ -4,8 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
-import { createProduct, updateProduct } from "../product-api";
-import { useParams, useRouter } from "next/navigation";
+import { createProduct, updateProduct } from "../product-api.client";
+import { useRouter } from "next/navigation";
 import type { Product, newProduct } from "@/types/index";
 
 interface ProductFormProps {
