@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getProducts } from "./product-api";
+import { getProducts } from "./product-api.server";
 import { ProductCard } from "@/components/product-card";
 import { Product } from "@/types";
 
