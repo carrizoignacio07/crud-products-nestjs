@@ -9,7 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { deleteProduct } from "@/app/products/product-api";
+import { deleteProduct } from "@/app/products/product-api.client";
 import { Product } from "@/types";
 
 type Props = {
