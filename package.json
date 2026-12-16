@@ -27,5 +27,8 @@
   "bugs": {
     "url": "https://github.com/carrizoignacio07/proyecto-nestjs-nextjs/issues"
   },
+  "dependencies": {
+    "@prisma/orm-postgres": "8.0.0-rc.25"
+  },
   "homepage": "https://github.com/carrizoignacio07/proyecto-nestjs-nextjs#readme"
 }
