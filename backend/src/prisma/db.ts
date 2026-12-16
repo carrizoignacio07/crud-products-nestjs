@@ -1,6 +1,12 @@
-if (process.env.NODE_ENV !== 'production') {
-  process.loadEnvFile?.('.env');
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const localEnvPath = resolve(import.meta.dirname, '../../.env');
+
+if (process.env.NODE_ENV !== 'production' && existsSync(localEnvPath)) {
+  process.loadEnvFile?.(localEnvPath);
 }
+
 import postgres from '@prisma/orm-postgres/runtime';
 import { contractFromJson } from '@prisma/orm-postgres/static';
 import type { Contract } from './contract.d.js';
