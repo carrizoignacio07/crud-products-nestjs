@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import { AppModule } from './app.module.js';
 
 async function bootstrap() {
   console.log('[BOOT] Starting NestJS', {
@@ -9,10 +10,6 @@ async function bootstrap() {
   });
 
   try {
-    // Load the application module after the first log so import-time failures
-    // (for example, database client initialization) are visible in Vercel logs.
-    const { AppModule } = await import('./app.module.js');
-
     console.log('[BOOT] AppModule imported');
     const app = await NestFactory.create(AppModule);
 

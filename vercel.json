@@ -3,7 +3,7 @@
   "services": {
     "backend": {
       "root": "backend",
-      "entrypoint": "dist/main.js",
+      "entrypoint": "src/main.ts",
       "framework": "nestjs",
       "installCommand": "cd .. && npm install",
       "buildCommand": "npm run build"
