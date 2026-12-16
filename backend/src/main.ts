@@ -3,7 +3,11 @@ import { AppModule } from './app.module.js';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 
 async function bootstrap() {
+  console.log('[BOOT] Starting NestJS');
+
   const app = await NestFactory.create(AppModule);
+
+  console.log('[BOOT] NestJS created');
   app.setGlobalPrefix('api');
 
   const config = new DocumentBuilder()
@@ -15,7 +19,11 @@ async function bootstrap() {
   SwaggerModule.setup('api', app, document);
 
   app.enableCors();
-  await app.listen(process.env.PORT ?? 3000);
-  console.log(`Listening on: http://localhost:${process.env.PORT}`);
+  const port = Number(process.env.PORT) || 3000;
+
+  await app.listen(port, '0.0.0.0');
+
+  console.log('[BOOT] HTTP server listening');
+  console.log(`NestJS listening on port ${port}`);
 }
 await bootstrap();

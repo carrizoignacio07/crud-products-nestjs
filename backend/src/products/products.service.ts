@@ -35,10 +35,17 @@ export class ProductsService {
   }
 
   async findAll() {
+    console.log('[ProductsService] findAll iniciado');
+
     try {
-      return await db.orm.public.Products.all();
+      console.log('[ProductsService] Ejecutando consulta');
+
+      const products = await db.orm.public.Products.all();
+
+      console.log('[ProductsService] Consulta finalizada');
+      return products;
     } catch (error) {
-      console.error('Find all products error:', error);
+      console.error('[ProductsService] Error:', error);
       throw new InternalServerErrorException('Failed to fetch products');
     }
   }
