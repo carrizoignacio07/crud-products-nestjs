@@ -7,7 +7,7 @@
     "assets": [
       {
         "include": "prisma/contract.json",
-        "outDir": "dist/src"
+        "outDir": "dist"
       }
     ],
     "watchAssets": true

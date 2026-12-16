@@ -7,7 +7,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "build": "nest build && node -e \"const fs=require('node:fs'); const p=JSON.parse(fs.readFileSync('package.json','utf8')); fs.mkdirSync('dist',{recursive:true}); fs.writeFileSync('dist/package.json', JSON.stringify({name:p.name,version:p.version,type:'module',dependencies:p.dependencies},null,2)); fs.mkdirSync('dist/src/prisma',{recursive:true}); fs.copyFileSync('src/prisma/contract.json','dist/src/prisma/contract.json');\"",
+    "build": "nest build && node -e \"const fs=require('node:fs'); const p=JSON.parse(fs.readFileSync('package.json','utf8')); fs.mkdirSync('dist',{recursive:true}); fs.writeFileSync('dist/package.json', JSON.stringify({name:p.name,version:p.version,type:'module',dependencies:p.dependencies},null,2)); fs.mkdirSync('dist/prisma',{recursive:true}); fs.copyFileSync('src/prisma/contract.json','dist/prisma/contract.json');\"",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
