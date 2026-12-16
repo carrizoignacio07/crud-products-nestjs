@@ -1,29 +1,43 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 
 async function bootstrap() {
-  console.log('[BOOT] Starting NestJS');
+  console.log('[BOOT] Starting NestJS', {
+    nodeEnv: process.env.NODE_ENV,
+    databaseUrlConfigured: Boolean(process.env.DATABASE_URL),
+    portConfigured: Boolean(process.env.PORT),
+  });
 
-  const app = await NestFactory.create(AppModule);
+  try {
+    // Load the application module after the first log so import-time failures
+    // (for example, database client initialization) are visible in Vercel logs.
+    const { AppModule } = await import('./app.module.js');
 
-  console.log('[BOOT] NestJS created');
-  app.setGlobalPrefix('api');
+    console.log('[BOOT] AppModule imported');
+    const app = await NestFactory.create(AppModule);
 
-  const config = new DocumentBuilder()
-    .setTitle('CRUD Products')
-    .setDescription('CRUD Products')
-    .setVersion('1.0')
-    .build();
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api', app, document);
+    console.log('[BOOT] NestJS created');
+    app.setGlobalPrefix('api');
 
-  app.enableCors();
-  const port = Number(process.env.PORT) || 3000;
+    const config = new DocumentBuilder()
+      .setTitle('CRUD Products')
+      .setDescription('CRUD Products')
+      .setVersion('1.0')
+      .build();
+    const document = SwaggerModule.createDocument(app, config);
+    SwaggerModule.setup('api', app, document);
 
-  await app.listen(port, '0.0.0.0');
+    app.enableCors();
+    const port = Number(process.env.PORT) || 3000;
 
-  console.log('[BOOT] HTTP server listening');
-  console.log(`NestJS listening on port ${port}`);
+    await app.listen(port, '0.0.0.0');
+
+    console.log('[BOOT] HTTP server listening');
+    console.log(`NestJS listening on port ${port}`);
+  } catch (error) {
+    console.error('[BOOT] Fatal startup error:', error);
+    throw error;
+  }
 }
+
 await bootstrap();
