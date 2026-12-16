@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { getProduct } from "../../product-api";
+import { getProduct } from "../../product-api.server";
 import { ProductForm } from "../../new/product-form";
 
 interface Props {
