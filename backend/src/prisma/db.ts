@@ -1,9 +1,12 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const localEnvPath = resolve(import.meta.dirname, '../../.env');
+const localEnvPath = [
+  resolve(process.cwd(), '.env'),
+  resolve(process.cwd(), 'backend/.env'),
+].find(existsSync);
 
-if (process.env.NODE_ENV !== 'production' && existsSync(localEnvPath)) {
+if (process.env.NODE_ENV !== 'production' && localEnvPath) {
   process.loadEnvFile?.(localEnvPath);
 }
 
